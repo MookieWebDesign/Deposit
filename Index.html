@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bosni Van Loo — Payment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0d10;
+    --panel:#12161b;
+    --panel-2:#171c22;
+    --line:#242b33;
+    --text:#e9edf1;
+    --muted:#7d8a97;
+    --logic:#43e8a8;
+    --chaos:#ff6a4d;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding:40px 20px;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .card{
+    width:100%; max-width:480px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:32px 28px;
+  }
+  .brand{
+    font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:14px;
+    color:var(--muted); letter-spacing:0.04em; margin-bottom:6px;
+  }
+  h1{font-size:22px; font-weight:800; margin-bottom:6px;}
+  .sub{color:var(--muted); font-size:13.5px; margin-bottom:26px;}
+
+  .amount{
+    display:flex; justify-content:space-between; align-items:center;
+    background:var(--panel-2); border:1px solid var(--line);
+    padding:14px 18px; margin-bottom:24px;
+  }
+  .amount .label{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em;}
+  .amount .val{font-family:'IBM Plex Mono',monospace; font-size:20px; font-weight:700;}
+
+  .wallets{display:flex; flex-direction:column; gap:10px;}
+  .wallet{
+    background:var(--panel-2); border:1px solid var(--line); padding:14px 16px;
+  }
+  .wallet .w-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;}
+  .w-label{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--logic); text-transform:uppercase; letter-spacing:.08em; font-weight:600;}
+  .w-row{display:flex; align-items:center; gap:10px;}
+  .w-addr{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; overflow-x:auto; white-space:nowrap;
+    flex:1; color:#c5cdd4; scrollbar-width:none;
+  }
+  .w-addr::-webkit-scrollbar{display:none;}
+  .copy-btn{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; background:none; border:1px solid var(--line);
+    color:var(--muted); padding:7px 12px; cursor:pointer; border-radius:2px; flex-shrink:0;
+  }
+  .copy-btn:hover{color:var(--text); border-color:var(--muted);}
+  .copy-btn.copied{color:var(--logic); border-color:var(--logic);}
+
+  .steps{margin-top:26px; font-size:13px; color:var(--muted); line-height:1.7;}
+  .steps b{color:var(--text);}
+
+  .fineprint{margin-top:20px; font-size:11.5px; color:var(--muted); line-height:1.6;}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="brand">BOSNI / VAN LOO</div>
+  <h1>Send payment</h1>
+  <div class="sub">Pick your currency, send the amount, then message your screenshot to book your setup call.</div>
+
+  <div class="amount">
+    <div class="label">Total</div>
+    <div class="val">€75 / €150</div>
+  </div>
+
+  <div class="wallets">
+    <div class="wallet">
+      <div class="w-top"><span class="w-label">BTC</span></div>
+      <div class="w-row">
+        <div class="w-addr" data-addr="bc1qjkw93tyx8ywjcjc8253jqlep6c22t579ghq3q3">bc1qjkw93tyx8ywjcjc8253jqlep6c22t579ghq3q3</div>
+        <button class="copy-btn">Copy</button>
+      </div>
+    </div>
+    <div class="wallet">
+      <div class="w-top"><span class="w-label">ETH</span></div>
+      <div class="w-row">
+        <div class="w-addr" data-addr="0x5A23698880abbb8F4F88a2224BA423e00A516049">0x5A23698880abbb8F4F88a2224BA423e00A516049</div>
+        <button class="copy-btn">Copy</button>
+      </div>
+    </div>
+    <div class="wallet">
+      <div class="w-top"><span class="w-label">XRP</span></div>
+      <div class="w-row">
+        <div class="w-addr" data-addr="rPAPoARUPsGcokbYgXKo7NvnkVDGCZPnhp">rPAPoARUPsGcokbYgXKo7NvnkVDGCZPnhp</div>
+        <button class="copy-btn">Copy</button>
+      </div>
+    </div>
+    <div class="wallet">
+      <div class="w-top"><span class="w-label">SOL</span></div>
+      <div class="w-row">
+        <div class="w-addr" data-addr="EeDSG2FzswRNEnEFmhZEDWWzDPBSb9TBr2AXF7UiVVSV">EeDSG2FzswRNEnEFmhZEDWWzDPBSb9TBr2AXF7UiVVSV</div>
+        <button class="copy-btn">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <b>1.</b> Send €75 (one bot) or €150 (both) to the matching wallet above.<br>
+    <b>2.</b> Screenshot the transaction and send it over.<br>
+    <b>3.</b> You'll get the software link and your Discord call gets booked.
+  </div>
+
+  <div class="fineprint">Double-check the address before sending — crypto transactions can't be reversed. Wrong network or typo'd address means the funds are gone for good.</div>
+</div>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const addr = btn.closest('.wallet').querySelector('.w-addr').dataset.addr;
+      navigator.clipboard.writeText(addr).then(()=>{
+        btn.textContent='Copied';
+        btn.classList.add('copied');
+        setTimeout(()=>{btn.textContent='Copy'; btn.classList.remove('copied');},1500);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
